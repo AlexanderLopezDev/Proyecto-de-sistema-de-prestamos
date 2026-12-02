@@ -1,0 +1,50 @@
+@model PrestamosWeb.Models.ConsultaClientesVM
+@{
+    ViewData["Title"] = "Consulta de clientes";
+}
+
+<h1>Consulta de clientes</h1>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-error">@Model.Error</div>
+}
+
+<form method="get" action="/Clientes/Consulta" class="barra-busqueda">
+    <input type="text" name="q" placeholder="Buscar por documento, nombres o apellidos..." value="@Model.Filtro">
+    <button type="submit" class="btn">Buscar</button>
+</form>
+
+<table class="tabla">
+    <thead>
+        <tr>
+            <th>Documento</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Correo</th>
+            <th>Límite crédito</th>
+            <th>Clasificación</th>
+            <th>Estado</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Clientes)
+        {
+            <tr>
+                <td>@c.NumeroDocumento</td>
+                <td>@c.Nombres</td>
+                <td>@c.Apellidos</td>
+                <td>@c.Correo</td>
+                <td>@c.LimiteCredito</td>
+                <td>@c.Clasificacion</td>
+                <td>@c.Estado</td>
+                <td><a href="/Clientes/Editar/@c.Id" class="btn btn-small">Seleccionar</a></td>
+            </tr>
+        }
+        @if (Model.Clientes.Count == 0)
+        {
+            <tr><td colspan="8">No se encontraron clientes.</td></tr>
+        }
+    </tbody>
+</table>

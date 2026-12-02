@@ -1,0 +1,36 @@
+@model List<PrestamosWeb.Models.TipoPrestamoVM>
+@{
+    ViewData["Title"] = "Tipos de préstamo";
+}
+
+<h1>Tipos de préstamo</h1>
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje as string))
+{
+    <div class="alert alert-ok">@ViewBag.Mensaje</div>
+}
+
+<a href="/TiposPrestamo/Nuevo" class="btn btn-primary">+ Nuevo tipo de préstamo</a>
+
+<table class="tabla">
+    <thead>
+        <tr><th>Nombre</th><th>Descripción</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var t in Model)
+        {
+            <tr>
+                <td>@t.Nombre</td>
+                <td>@t.Descripcion</td>
+                <td>@t.Estado</td>
+                <td>
+                    <a href="/TiposPrestamo/Editar/@t.Id" class="btn btn-small">Modificar</a>
+                    <form method="post" action="/TiposPrestamo/Estado/@t.Id" style="display:inline">
+                        <button type="submit" class="btn btn-small btn-secondary">
+                            @(t.Estado == "Activo" ? "Inactivar" : "Activar")
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

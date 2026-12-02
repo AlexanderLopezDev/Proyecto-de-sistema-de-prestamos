@@ -1,0 +1,31 @@
+@model PrestamosWeb.Models.TipoPrestamoVM
+@{
+    ViewData["Title"] = "Tipo de préstamo";
+}
+
+<h1>@(Model.Id != null ? "Modificar" : "Nuevo") tipo de préstamo</h1>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-error">@ViewBag.Error</div>
+}
+
+<form method="post" action="/TiposPrestamo/Guardar">
+    <input type="hidden" name="id" value="@Model.Id">
+
+    <label>Nombre</label>
+    <input type="text" name="nombre" value="@Model.Nombre" placeholder="Ej. Personal" required>
+
+    <label>Descripción</label>
+    <input type="text" name="descripcion" value="@Model.Descripcion">
+
+    <label>Estado</label>
+    <select name="estado">
+        <option value="Activo" selected="@(Model.Estado == "Activo")">Activo</option>
+        <option value="Inactivo" selected="@(Model.Estado == "Inactivo")">Inactivo</option>
+    </select>
+
+    <div class="acciones-finales">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/TiposPrestamo" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

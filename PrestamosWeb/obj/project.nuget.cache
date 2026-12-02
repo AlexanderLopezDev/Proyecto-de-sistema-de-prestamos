@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "hWJdpyPe5h8=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\alexa\\Desktop\\PrestamosWeb\\PrestamosWeb.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\alexa\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\7.0.1\\microsoft.extensions.logging.abstractions.7.0.1.nupkg.sha512",
+    "C:\\Users\\alexa\\.nuget\\packages\\mysqlconnector\\2.3.5\\mysqlconnector.2.3.5.nupkg.sha512"
+  ],
+  "logs": [
+    {
+      "code": "NU1902",
+      "level": "Warning",
+      "message": "El paquete \"MySqlConnector\" 2.3.5 tiene una vulnerabilidad de gravedad moderada conocida, https://github.com/advisories/GHSA-473q-m89c-ghf8",
+      "projectPath": "C:\\Users\\alexa\\Desktop\\PrestamosWeb\\PrestamosWeb.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\alexa\\Desktop\\PrestamosWeb\\PrestamosWeb.csproj",
+      "libraryId": "MySqlConnector",
+      "targetGraphs": [
+        "net8.0"
+      ]
+    }
+  ]
+}

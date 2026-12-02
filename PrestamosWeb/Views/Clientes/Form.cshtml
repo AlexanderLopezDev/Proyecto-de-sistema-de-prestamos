@@ -1,0 +1,269 @@
+@model PrestamosWeb.Models.ClienteFormVM
+@{
+    var cliente = Model.Cliente;
+    ViewData["Title"] = cliente.Id != null ? "Editar cliente" : "Nuevo cliente";
+}
+
+<h1>@(cliente.Id != null ? "Mantenimiento de cliente" : "Nuevo cliente")</h1>
+
+<form method="get" action="/Clientes/Buscar" class="barra-busqueda">
+    <input type="text" name="documento" placeholder="Buscar por número de documento..." value="@cliente.NumeroDocumento">
+    <button type="submit" class="btn">Buscar</button>
+    <a href="/Clientes/Consulta" class="btn btn-secondary">Consulta de clientes</a>
+    <a href="/Clientes/Nuevo" class="btn btn-secondary">Nuevo</a>
+</form>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-error">@Model.Error</div>
+}
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div class="alert alert-ok">@Model.Mensaje</div>
+}
+
+<form method="post" action="/Clientes/Guardar">
+    <input type="hidden" name="id" value="@cliente.Id">
+
+    <fieldset>
+        <legend>1. Datos generales</legend>
+        <div class="grid-2">
+            <div>
+                <label>Tipo de documento</label>
+                <select name="tipo_documento_id" required>
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var td in Model.Catalogos.TiposDocumento)
+                    {
+                        <option value="@td.Id" selected="@(cliente.TipoDocumentoId == td.Id.ToString())">@td.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Número de documento</label>
+                <input type="text" name="numero_documento" value="@cliente.NumeroDocumento" placeholder="000-0000000-0" required>
+            </div>
+            <div>
+                <label>Nombres</label>
+                <input type="text" name="nombres" value="@cliente.Nombres" required>
+            </div>
+            <div>
+                <label>Apellidos</label>
+                <input type="text" name="apellidos" value="@cliente.Apellidos" required>
+            </div>
+            <div>
+                <label>Nacionalidad</label>
+                <select name="nacionalidad_id" required>
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var n in Model.Catalogos.Nacionalidades)
+                    {
+                        <option value="@n.Id" selected="@(cliente.NacionalidadId == n.Id.ToString())">@n.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Fecha de nacimiento</label>
+                <input type="date" name="fecha_nacimiento" value="@cliente.FechaNacimiento">
+            </div>
+            <div>
+                <label>Estado civil</label>
+                <select name="estado_civil">
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var e in new[] { "Soltero", "Casado", "Divorciado", "Viudo" })
+                    {
+                        <option value="@e" selected="@(cliente.EstadoCivil == e)">@e</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Correo electrónico</label>
+                <input type="email" name="correo" value="@cliente.Correo">
+            </div>
+            <div>
+                <label>Estado</label>
+                <select name="estado">
+                    <option value="Activo" selected="@(cliente.Estado == "Activo")">Activo</option>
+                    <option value="Inactivo" selected="@(cliente.Estado == "Inactivo")">Inactivo</option>
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>2. Dirección</legend>
+        <div class="grid-2">
+            <div class="full">
+                <label>Dirección</label>
+                <input type="text" name="direccion" value="@cliente.Direccion" required>
+            </div>
+            <div class="full">
+                <label>Referencia de la dirección (punto de referencia / cómo llegar)</label>
+                <input type="text" name="referencia_direccion" value="@cliente.ReferenciaDireccion">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>3. Teléfonos</legend>
+        <div id="filas-telefonos">
+            @for (var i = 0; i < cliente.Telefonos.Count; i++)
+            {
+                var t = cliente.Telefonos[i];
+                <div class="fila-dinamica">
+                    <select name="telefono_tipo">
+                        <option value="Celular" selected="@(t.Tipo == "Celular")">Celular</option>
+                        <option value="Casa" selected="@(t.Tipo == "Casa")">Casa</option>
+                        <option value="Trabajo" selected="@(t.Tipo == "Trabajo")">Trabajo</option>
+                    </select>
+                    <input type="text" name="telefono_numero" class="input-telefono" placeholder="809-000-0000" value="@t.Numero">
+                    <label class="radio-principal"><input type="radio" name="telefono_principal" value="@i" checked="@t.Principal"> Principal</label>
+                    <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
+                </div>
+            }
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="agregarTelefono()">+ Agregar teléfono</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>4. Datos crediticios</legend>
+        <div class="grid-2">
+            <div>
+                <label>Límite de crédito</label>
+                <input type="number" step="0.01" name="limite_credito" value="@cliente.LimiteCredito" required>
+            </div>
+            <div>
+                <label>Clasificación</label>
+                <select name="clasificacion" required>
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var c in new[] { "A", "B", "C" })
+                    {
+                        <option value="@c" selected="@(cliente.Clasificacion == c)">@c</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>5. Garante (opcional)</legend>
+        <div class="grid-2">
+            <div>
+                <label>Número de documento del garante</label>
+                <div class="inline">
+                    <input type="text" id="garante_numero_documento" name="garante_numero_documento" value="@cliente.Garante.NumeroDocumento">
+                    <button type="button" class="btn btn-secondary" onclick="buscarGarante()">Buscar</button>
+                </div>
+            </div>
+            <div></div>
+            <div>
+                <label>Tipo de documento</label>
+                <select id="garante_tipo_documento_id" name="garante_tipo_documento_id">
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var td in Model.Catalogos.TiposDocumento)
+                    {
+                        <option value="@td.Id" selected="@(cliente.Garante.TipoDocumentoId == td.Id.ToString())">@td.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Nacionalidad</label>
+                <select id="garante_nacionalidad_id" name="garante_nacionalidad_id">
+                    <option value="">-- Selecciona --</option>
+                    @foreach (var n in Model.Catalogos.Nacionalidades)
+                    {
+                        <option value="@n.Id" selected="@(cliente.Garante.NacionalidadId == n.Id.ToString())">@n.Nombre</option>
+                    }
+                </select>
+            </div>
+            <div>
+                <label>Nombres</label>
+                <input type="text" id="garante_nombres" name="garante_nombres" value="@cliente.Garante.Nombres">
+            </div>
+            <div>
+                <label>Apellidos</label>
+                <input type="text" id="garante_apellidos" name="garante_apellidos" value="@cliente.Garante.Apellidos">
+            </div>
+            <div>
+                <label>Teléfono</label>
+                <input type="text" id="garante_telefono" name="garante_telefono" class="input-telefono" value="@cliente.Garante.Telefono">
+            </div>
+            <div class="full">
+                <label>Dirección</label>
+                <input type="text" id="garante_direccion" name="garante_direccion" value="@cliente.Garante.Direccion">
+            </div>
+        </div>
+        <p class="muted" id="garante_mensaje"></p>
+    </fieldset>
+
+    <fieldset>
+        <legend>6. Familiares (opcional)</legend>
+        <div id="filas-familiares">
+            @foreach (var f in cliente.Familiares)
+            {
+                <div class="fila-dinamica fila-familiar">
+                    <select name="familiar_tipo">
+                        <option value="Cercano" selected="@(f.Tipo == "Cercano")">Cercano</option>
+                        <option value="NoConvive" selected="@(f.Tipo == "NoConvive")">No convive</option>
+                    </select>
+                    <input type="text" name="familiar_nombre" placeholder="Nombre" value="@f.Nombre">
+                    <input type="text" name="familiar_parentesco" placeholder="Parentesco" value="@f.Parentesco">
+                    <input type="text" name="familiar_telefono" class="input-telefono" placeholder="Teléfono" value="@f.Telefono">
+                    <input type="text" name="familiar_direccion" placeholder="Dirección" value="@f.Direccion">
+                    <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
+                </div>
+            }
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="agregarFamiliar()">+ Agregar familiar</button>
+    </fieldset>
+
+    <fieldset>
+        <legend>7. Datos laborales</legend>
+        <div class="grid-2">
+            <div>
+                <label>Empresa</label>
+                <input type="text" name="laboral_empresa" value="@cliente.Laboral.Empresa">
+            </div>
+            <div>
+                <label>Cargo / ocupación</label>
+                <input type="text" name="laboral_cargo" value="@cliente.Laboral.CargoOcupacion">
+            </div>
+            <div>
+                <label>Tiempo laborando</label>
+                <input type="text" name="laboral_tiempo" value="@cliente.Laboral.TiempoLaborando">
+            </div>
+            <div>
+                <label>Sueldo</label>
+                <input type="number" step="0.01" name="laboral_sueldo" value="@cliente.Laboral.Sueldo">
+            </div>
+            <div>
+                <label>Teléfono de la empresa</label>
+                <input type="text" name="laboral_telefono" class="input-telefono" value="@cliente.Laboral.TelefonoEmpresa">
+            </div>
+            <div>
+                <label>Dirección de la empresa</label>
+                <input type="text" name="laboral_direccion" value="@cliente.Laboral.DireccionEmpresa">
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset>
+        <legend>8. Referencias personales (opcional, hasta 3)</legend>
+        <div id="filas-referencias">
+            @foreach (var r in cliente.Referencias)
+            {
+                <div class="fila-dinamica">
+                    <input type="text" name="referencia_nombre" placeholder="Nombre" value="@r.Nombre">
+                    <input type="text" name="referencia_telefono" class="input-telefono" placeholder="Teléfono" value="@r.Telefono">
+                    <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
+                </div>
+            }
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="agregarReferencia()">+ Agregar referencia</button>
+    </fieldset>
+
+    <div class="acciones-finales">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/Clientes/Nuevo" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+<script src="~/js/clientes.js"></script>
