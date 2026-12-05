@@ -1,7 +1,7 @@
 
 function formatearTelefono(valor) {
   const digitos = valor.replace(/\D/g, '');
-  if (digitos.length !== 10) return valor; // si no son exactamente 10 digitos, se deja igual
+  if (digitos.length !== 10) return valor;
   return digitos.slice(0, 3) + '-' + digitos.slice(3, 6) + '-' + digitos.slice(6);
 }
 
@@ -9,6 +9,21 @@ document.addEventListener('blur', function (e) {
   if (e.target.classList && e.target.classList.contains('input-telefono')) {
     e.target.value = formatearTelefono(e.target.value);
   }
+}, true);
+
+function soloLetras(valor) {
+    return valor.replace(/[^A-Za-zÁÉÍÓÚáéíóúÑñ ]/g, '');
+}
+function soloNumeros(valor) {
+    return valor.replace(/[^0-9\-]/g, '');
+}
+document.addEventListener('input', function (e) {
+    if (e.target.classList && e.target.classList.contains('input-solo-letras')) {
+        e.target.value = soloLetras(e.target.value);
+    }
+    if (e.target.classList && e.target.classList.contains('input-solo-numeros')) {
+        e.target.value = soloNumeros(e.target.value);
+    }
 }, true);
 
 function agregarTelefono() {

@@ -1,0 +1,34 @@
+﻿@model PrestamosWeb.Models.UsuarioVM
+@{
+    ViewData["Title"] = "Usuario";
+}
+
+<h1>@(Model.Id != null ? "Modificar" : "Nuevo") usuario</h1>
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-error">@ViewBag.Error</div>
+}
+
+<form method="post" action="/Usuarios/Guardar">
+    <input type="hidden" name="id" value="@Model.Id">
+
+    <label>Nombre</label>
+    <input type="text" name="nombre" value="@Model.Nombre" required>
+
+    <label>Correo</label>
+    <input type="email" name="correo" value="@Model.Correo" required>
+
+    <label>Contraseña @(Model.Id != null ? "(déjala en blanco para no cambiarla)" : "")</label>
+    <input type="password" name="contrasena" required="@(Model.Id == null)">
+
+    <label>Rol</label>
+    <select name="rol">
+        <option value="normal" selected="@(Model.Rol == "normal")">Normal</option>
+        <option value="admin" selected="@(Model.Rol == "admin")">Admin</option>
+    </select>
+
+    <div class="acciones-finales">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <a href="/Usuarios" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

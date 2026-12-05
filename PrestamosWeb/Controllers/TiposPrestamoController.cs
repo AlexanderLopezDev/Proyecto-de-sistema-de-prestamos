@@ -59,9 +59,23 @@ public class TiposPrestamoController : BaseController
     public IActionResult Guardar(string? id, string nombre, string? descripcion, string? estado)
     {
         nombre = (nombre ?? "").Trim();
-        if (nombre == "")
+        descripcion = (descripcion ?? "").Trim();
+        estado = string.IsNullOrEmpty(estado) ? "Activo" : estado;
+
+        string? error = null;
+        if (nombre == "") error = "Falta: Nombre";
+        else if (!System.Text.RegularExpressions.Regex.IsMatch(nombre, @"^[A-Za-zÁÉÍÓÚáéíóúÑñ ]+$"))
+            error = "Falta: Nombre solo debe tener letras";
+        else if (nombre.Length > 50)
+            error = "Falta: Nombre es demasiado largo (máximo 50 caracteres)";
+        else if (descripcion.Length > 255)
+            error = "Falta: Descripción es demasiado larga (máximo 255 caracteres)";
+        else if (estado != "Activo" && estado != "Inactivo")
+            error = "Falta: Estado no válido";
+
+        if (error != null)
         {
-            ViewBag.Error = "Falta: Nombre";
+            ViewBag.Error = error;
             return View("Form", new TipoPrestamoVM
             {
                 Id = int.TryParse(id, out var idParseado) ? idParseado : null,

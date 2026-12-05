@@ -7,7 +7,7 @@
 <h1>@(cliente.Id != null ? "Mantenimiento de cliente" : "Nuevo cliente")</h1>
 
 <form method="get" action="/Clientes/Buscar" class="barra-busqueda">
-    <input type="text" name="documento" placeholder="Buscar por número de documento..." value="@cliente.NumeroDocumento">
+    <input type="text" name="documento" class="input-solo-numeros" placeholder="Buscar por número de documento..." value="@cliente.NumeroDocumento">
     <button type="submit" class="btn">Buscar</button>
     <a href="/Clientes/Consulta" class="btn btn-secondary">Consulta de clientes</a>
     <a href="/Clientes/Nuevo" class="btn btn-secondary">Nuevo</a>
@@ -40,15 +40,15 @@
             </div>
             <div>
                 <label>Número de documento</label>
-                <input type="text" name="numero_documento" value="@cliente.NumeroDocumento" placeholder="000-0000000-0" required>
+                <input type="text" name="numero_documento" class="input-solo-numeros" value="@cliente.NumeroDocumento" placeholder="000-0000000-0" required>
             </div>
             <div>
                 <label>Nombres</label>
-                <input type="text" name="nombres" value="@cliente.Nombres" required>
+                <input type="text" name="nombres" class="input-solo-letras" value="@cliente.Nombres" required>
             </div>
             <div>
                 <label>Apellidos</label>
-                <input type="text" name="apellidos" value="@cliente.Apellidos" required>
+                <input type="text" name="apellidos" class="input-solo-letras" value="@cliente.Apellidos" required>
             </div>
             <div>
                 <label>Nacionalidad</label>
@@ -114,7 +114,7 @@
                         <option value="Casa" selected="@(t.Tipo == "Casa")">Casa</option>
                         <option value="Trabajo" selected="@(t.Tipo == "Trabajo")">Trabajo</option>
                     </select>
-                    <input type="text" name="telefono_numero" class="input-telefono" placeholder="809-000-0000" value="@t.Numero">
+                    <input type="text" name="telefono_numero" class="input-telefono input-solo-numeros" placeholder="809-000-0000" value="@t.Numero">
                     <label class="radio-principal"><input type="radio" name="telefono_principal" value="@i" checked="@t.Principal"> Principal</label>
                     <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
                 </div>
@@ -149,7 +149,7 @@
             <div>
                 <label>Número de documento del garante</label>
                 <div class="inline">
-                    <input type="text" id="garante_numero_documento" name="garante_numero_documento" value="@cliente.Garante.NumeroDocumento">
+                    <input type="text" id="garante_numero_documento" name="garante_numero_documento" class="input-solo-numeros" placeholder="000-0000000-0" value="@cliente.Garante.NumeroDocumento">
                     <button type="button" class="btn btn-secondary" onclick="buscarGarante()">Buscar</button>
                 </div>
             </div>
@@ -176,15 +176,15 @@
             </div>
             <div>
                 <label>Nombres</label>
-                <input type="text" id="garante_nombres" name="garante_nombres" value="@cliente.Garante.Nombres">
+                <input type="text" id="garante_nombres" name="garante_nombres" class="input-solo-letras" value="@cliente.Garante.Nombres">
             </div>
             <div>
                 <label>Apellidos</label>
-                <input type="text" id="garante_apellidos" name="garante_apellidos" value="@cliente.Garante.Apellidos">
+                <input type="text" id="garante_apellidos" name="garante_apellidos" class="input-solo-letras" value="@cliente.Garante.Apellidos">
             </div>
             <div>
                 <label>Teléfono</label>
-                <input type="text" id="garante_telefono" name="garante_telefono" class="input-telefono" value="@cliente.Garante.Telefono">
+                <input type="text" id="garante_telefono" name="garante_telefono" class="input-solo-numeros" placeholder="809-000-0000" class="input-telefono" value="@cliente.Garante.Telefono">
             </div>
             <div class="full">
                 <label>Dirección</label>
@@ -204,9 +204,9 @@
                         <option value="Cercano" selected="@(f.Tipo == "Cercano")">Cercano</option>
                         <option value="NoConvive" selected="@(f.Tipo == "NoConvive")">No convive</option>
                     </select>
-                    <input type="text" name="familiar_nombre" placeholder="Nombre" value="@f.Nombre">
-                    <input type="text" name="familiar_parentesco" placeholder="Parentesco" value="@f.Parentesco">
-                    <input type="text" name="familiar_telefono" class="input-telefono" placeholder="Teléfono" value="@f.Telefono">
+                    <input type="text" name="familiar_nombre" class="input-solo-letras" placeholder="Nombre" value="@f.Nombre">
+                    <input type="text" name="familiar_parentesco" class="input-solo-letras" placeholder="Parentesco" value="@f.Parentesco">
+                    <input type="text" name="familiar_telefono" class="input-telefono input-solo-numeros" placeholder="Teléfono" value="@f.Telefono">
                     <input type="text" name="familiar_direccion" placeholder="Dirección" value="@f.Direccion">
                     <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
                 </div>
@@ -224,7 +224,7 @@
             </div>
             <div>
                 <label>Cargo / ocupación</label>
-                <input type="text" name="laboral_cargo" value="@cliente.Laboral.CargoOcupacion">
+                <input type="text" name="laboral_cargo" class="input-solo-letras" value="@cliente.Laboral.CargoOcupacion">
             </div>
             <div>
                 <label>Tiempo laborando</label>
@@ -232,11 +232,11 @@
             </div>
             <div>
                 <label>Sueldo</label>
-                <input type="number" step="0.01" name="laboral_sueldo" value="@cliente.Laboral.Sueldo">
+                <input type="number" step="0.01" name="laboral_sueldo" class="input-solo-numeros" value="@cliente.Laboral.Sueldo">
             </div>
             <div>
                 <label>Teléfono de la empresa</label>
-                <input type="text" name="laboral_telefono" class="input-telefono" value="@cliente.Laboral.TelefonoEmpresa">
+                <input type="text" name="laboral_telefono" class="input-telefono input-solo-numeros" value="@cliente.Laboral.TelefonoEmpresa">
             </div>
             <div>
                 <label>Dirección de la empresa</label>
@@ -251,8 +251,8 @@
             @foreach (var r in cliente.Referencias)
             {
                 <div class="fila-dinamica">
-                    <input type="text" name="referencia_nombre" placeholder="Nombre" value="@r.Nombre">
-                    <input type="text" name="referencia_telefono" class="input-telefono" placeholder="Teléfono" value="@r.Telefono">
+                    <input type="text" name="referencia_nombre" class="input-solo-letras" placeholder="Nombre" value="@r.Nombre">
+                    <input type="text" name="referencia_telefono" class="input-telefono input-solo-numeros" placeholder="Teléfono" value="@r.Telefono">
                     <button type="button" class="btn btn-quitar" onclick="quitarFila(this)">✕</button>
                 </div>
             }

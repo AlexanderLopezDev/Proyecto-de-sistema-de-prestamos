@@ -12,8 +12,12 @@
             <span class="nav-brand">Gestor de Préstamos</span>
             <a href="/">Inicio</a>
             <a href="/Clientes/Nuevo">Nuevo cliente</a>
-            <a href="/Clientes/Consulta">Consulta de clientes</a>
             <a href="/TiposPrestamo">Tipos de préstamo</a>
+            @if ((ViewBag.UsuarioRol as string) == "admin")
+            {
+                <a href="/Usuarios">Usuarios</a>
+            }
+            <a href="/Clientes/Consulta">Consulta de clientes</a>
         </div>
         <div class="nav-right">
             <span>Hola, <strong>@ViewBag.UsuarioNombre</strong> (@ViewBag.UsuarioRol)</span>

@@ -1,0 +1,29 @@
+﻿@model List<PrestamosWeb.Models.UsuarioVM>
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<h1>Mantenimiento de usuarios</h1>
+@if (!string.IsNullOrEmpty(ViewBag.Mensaje as string))
+{
+    <div class="alert alert-ok">@ViewBag.Mensaje</div>
+}
+
+<a href="/Usuarios/Nuevo" class="btn btn-primary">+ Nuevo usuario</a>
+
+<table class="tabla">
+    <thead>
+        <tr><th>Nombre</th><th>Correo</th><th>Rol</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr>
+                <td>@u.Nombre</td>
+                <td>@u.Correo</td>
+                <td>@u.Rol</td>
+                <td><a href="/Usuarios/Editar/@u.Id" class="btn btn-small">Modificar</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

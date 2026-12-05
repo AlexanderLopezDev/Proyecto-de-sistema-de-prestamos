@@ -20,6 +20,14 @@
         <h2>Tipos de préstamo</h2>
     </a>
 
+    @if ((ViewBag.UsuarioRol as string) == "admin")
+    {
+        <a href="/Usuarios" class="tarjeta-menu">
+            <div class="tarjeta-icono">🛡️</div>
+            <h2>Mantenimiento de usuarios</h2>
+        </a>
+    }
+
     <div class="tarjeta-menu tarjeta-deshabilitada">
         <div class="tarjeta-icono">💵</div>
         <h2>Apertura de préstamos</h2>
