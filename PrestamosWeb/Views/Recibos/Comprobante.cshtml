@@ -1,0 +1,86 @@
+@model PrestamosWeb.Models.ReciboIngresoResumenDto
+@{
+    ViewData["Title"] = "Comprobante de Recibo";
+    bool esPos80 = Model.FormatoImpreso == "POS80";
+    string anchoContenedor = esPos80 ? "300px" : "750px";
+}
+
+<div style="margin-bottom:15px;">
+    <button onclick="window.print()">Imprimir (@Model.FormatoImpreso)</button>
+    <button onclick="compartirRecibo()">Compartir / WhatsApp</button>
+    <input type="email" id="correoDestino" value="@Model.CorreoCliente" placeholder="Correo del cliente" />
+    <button onclick="enviarCorreo()">Enviar por Correo</button>
+    <a href="/Recibos">Volver al listado</a>
+</div>
+
+<div id="areaRecibo" style="width:@anchoContenedor; border:1px solid #000; padding:12px; font-family:monospace;">
+    <h3 style="text-align:center; margin:0;">RECIBO DE INGRESO</h3>
+    <p style="text-align:center; margin:4px 0;"><strong>@Model.Numero</strong></p>
+    <hr />
+    <p><strong>Fecha:</strong> @Model.Fecha.ToString("yyyy-MM-dd HH:mm")</p>
+    <p><strong>Cliente:</strong> @Model.NombreCliente</p>
+    <p><strong>Préstamo:</strong> @Model.NumeroPrestamo (ID #@Model.PrestamoId)</p>
+    <p><strong>Tipo de Pago:</strong> @Model.TipoPago</p>
+    <p><strong>Cobrado por:</strong> @Model.UsuarioCreacion</p>
+    <hr />
+    <p><strong>Desglose Aplicado:</strong></p>
+    <ul>
+        <li>Seguro: @Model.TotalSeguro.ToString("N2")</li>
+        <li>Mora: @Model.TotalMora.ToString("N2")</li>
+        <li>Interés: @Model.TotalInteres.ToString("N2")</li>
+        <li>Capital: @Model.TotalCapital.ToString("N2")</li>
+    </ul>
+    <p><strong>Monto Recibido:</strong> @Model.MontoRecibido.ToString("N2")</p>
+    <p><strong>Balance Restante:</strong> @Model.BalancePosterior.ToString("N2")</p>
+    <hr />
+    <p><strong>Cuotas Afectadas:</strong></p>
+    <table border="1" cellpadding="4" style="width:100%; border-collapse:collapse; font-size:12px;">
+        <thead>
+            <tr>
+                <th>Cuota</th>
+                <th>Seg.</th>
+                <th>Mora</th>
+                <th>Int.</th>
+                <th>Cap.</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model.Detalles)
+            {
+                <tr>
+                    <td>#@d.NumeroCuota</td>
+                    <td>@d.SeguroAplicado.ToString("N2")</td>
+                    <td>@d.MoraAplicada.ToString("N2")</td>
+                    <td>@d.InteresAplicado.ToString("N2")</td>
+                    <td>@d.CapitalAplicado.ToString("N2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function textoResumen() {
+        return `Recibo ${'@Model.Numero'} | Cliente: ${'@Model.NombreCliente'} | Préstamo: ${'@Model.NumeroPrestamo'} | Pagado: ${'@Model.MontoRecibido.ToString("N2")'} | Balance restante: ${'@Model.BalancePosterior.ToString("N2")'}`;
+    }
+
+    function compartirRecibo() {
+        const texto = textoResumen();
+        if (navigator.share) {
+            navigator.share({ title: 'Recibo de Ingreso', text: texto });
+        } else {
+            window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+    }
+
+    function enviarCorreo() {
+        const correo = document.getElementById('correoDestino').value;
+        if (!correo) {
+            alert('Digite un correo electrónico.');
+            return;
+        }
+        const asunto = encodeURIComponent(`Comprobante de Pago - ${'@Model.Numero'}`);
+        const cuerpo = encodeURIComponent(textoResumen());
+        window.location.href = `mailto:${correo}?subject=${asunto}&body=${cuerpo}`;
+    }
+</script>
