@@ -1,0 +1,43 @@
+@model PrestamosWeb.Models.RegistrarReciboRequest
+@{
+    ViewData["Title"] = "Registrar Recibo de Ingreso";
+}
+
+<h2>Registrar Recibo de Ingreso</h2>
+
+@if (ViewBag.Error != null)
+{
+    <p style="color:red;"><strong>@ViewBag.Error</strong></p>
+}
+
+<form asp-action="Registrar" asp-controller="Recibos" method="post">
+    <div>
+        <label>ID Préstamo:</label><br />
+        <input type="number" name="PrestamoId" value="@(Model?.PrestamoId > 0 ? Model.PrestamoId.ToString() : "")" required />
+    </div>
+    <br />
+    <div>
+        <label>Tipo de Pago:</label><br />
+        <select name="TipoPago">
+            <option value="normal" selected>Pago Normal (Seguro → Mora → Interés → Capital)</option>
+            <option value="abono_capital">Abono a Capital (Recalcula cuotas futuras)</option>
+            <option value="solo_mora">Gestión de Mora (Solo mora acumulada)</option>
+        </select>
+    </div>
+    <br />
+    <div>
+        <label>Monto Recibido:</label><br />
+        <input type="number" step="0.01" name="MontoRecibido" value="@Model?.MontoRecibido" required />
+    </div>
+    <br />
+    <div>
+        <label>Formato de Impresión:</label><br />
+        <select name="FormatoImpreso">
+            <option value="POS80" selected>POS 80 mm (Ticket)</option>
+            <option value="A4">Hoja A4</option>
+        </select>
+    </div>
+    <br />
+    <button type="submit">Aplicar Pago y Generar Recibo</button>
+    <a href="/Recibos">Ver historial de recibos</a>
+</form>

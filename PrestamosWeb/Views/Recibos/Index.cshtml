@@ -1,0 +1,55 @@
+@model IEnumerable<PrestamosWeb.Models.ReciboIngresoResumenDto>
+@{
+    ViewData["Title"] = "Recibos de Ingreso";
+}
+
+<h2>Recibos de Ingreso</h2>
+
+@if (TempData["MensajeExito"] != null)
+{
+    <p><strong>@TempData["MensajeExito"]</strong></p>
+}
+
+<p>
+    <a href="/Recibos/Registrar">Registrar nuevo pago</a> |
+    <a href="/Prestamos">Ir a préstamos</a>
+</p>
+
+<table border="1" cellpadding="6">
+    <thead>
+        <tr>
+            <th>Número</th>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>Préstamo</th>
+            <th>Tipo Pago</th>
+            <th>Monto Recibido</th>
+            <th>Balance Posterior</th>
+            <th>Formato</th>
+            <th>Comprobante</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var r in Model)
+            {
+                <tr>
+                    <td>@r.Numero</td>
+                    <td>@r.Fecha.ToString("yyyy-MM-dd HH:mm")</td>
+                    <td>@r.NombreCliente</td>
+                    <td>@r.NumeroPrestamo</td>
+                    <td>@r.TipoPago</td>
+                    <td>@r.MontoRecibido.ToString("N2")</td>
+                    <td>@r.BalancePosterior.ToString("N2")</td>
+                    <td>@r.FormatoImpreso</td>
+                    <td><a href="/Recibos/Comprobante/@r.Id">Ver / Imprimir</a></td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="9">No hay recibos registrados.</td></tr>
+        }
+    </tbody>
+</table>
